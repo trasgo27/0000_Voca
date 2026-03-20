@@ -1,0 +1,104 @@
+Nombre del proyecto
+VocaWordClassifier
+ID del proyecto
+vocawordclassifier
+Número del proyecto
+729442489210
+
+
+===preferidas===
+clasificación
+clasificación de palabras 
+Clasificación por Dificultad
+Proceso de Clasificación. 
+repaso
+Proceso de Repaso
+ficheros CSV
+===palabras a evitar > word2Avoid===
+This are words that can be misleading, therefore if possible they should be avoided.
+
+vocabulario
+
+===reemplazar a por > word2Replace===
+Replace the first segment of the text with the second segment behind the '>'.      
+
+vocabulario > palabras
+palabras inglesas > EngWords
+
+base de datos del usuario > UserDB
+
+❌ ❔ ✅
+
+===Marcas de Dudas > IamNotSure?===
+Where there is a section that I am not sure about it, I mark it with > IamNotSure?
+
+Your task can be a number of things:
+to elaborate that section better
+look for possible alternatives  
+
+
+===Abreviaturas > Abrevs===
+I have some abrevs that mark words that are relevant.
+I think it can help you.
+ 
+the English word (EngW)
+English words (EngWs)
+CSV file  (CSVfile)
+list of words (listEngWs)
+render
+sweep
+77115E3AEE8FD47A936E5ADE7659316CCAB34D60D36F259BB78581BAB0096681
+77115e3aee8fd47a936e5ade7659316ccab34d60d36f259bb78581bab0096681
+===Explain===
+Jetpack > piece of code that is used frequently in App 
+and it has been created and it's available for others to use.
+Single Activity Architecture > Android Jetpack Navigation Component.
+Android Jetpack Navigation Component
+nav_graph.xml > destinations > MenuFragment, TriageFragment, ReviewFragment, 
+transition actions between them.
+MainActivity container for NavHostFragment.
+Placeholder layouts.
+Gradle Config
+XML files
+boilerplate resource: prewritten code or structure that developers re-use to start a project quickly.
+ViewBinding
+onViewCreated logic > Kotlin Fragments
+MainActivity Launcher
+placeholder screen
+React App
+Angular CLI
+Vite
+API routes
+authentication
+connection to DB
+logging
+error handling
+Node project.
+
+===new words
+MCP Server Firebase
+IDE is like a UI
+Gradlew
+Project Structure menu
+
+Error message: org.gradle.api.internal.HasConvention
+
+plugins > manuals?
+android SDK
+AGP  
+===
+RESTRAIN
+
+Step-by-Step:
+
+Log into your Firebase Console with your "Owner" account.
+
+Click the Settings (Gear Icon) -> Users and Permissions.
+
+Click Add member.
+
+Enter the email address you use for Antigravity.
+
+Assign the role of Editor or Owner (so the AI can actually make changes).
+
+Check the email for the Antigravity account and accept the invite.

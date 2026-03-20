@@ -1,0 +1,23 @@
+---
+
+## 7. Cronograma de Desarrollo
+
+Para el lanzamiento de esta aplicación de aprendizaje de vocabulario, se propone un plan de trabajo dividido en **cuatro fases principales**, con una duración estimada total de **6 a 8 semanas** para una versión estable (MVP - Producto Mínimo Viable).
+
+### 7.1. Fases del Proyecto
+
+| Fase | Actividad Principal | Entregable | Duración Est. |
+| --- | --- | --- | --- |
+| **Fase 1: Diseño y Prototipado** | Definición de flujos de usuario y diseño de pantallas (UI/UX) en Figma/Sketch. | Wireframes y Prototipo funcional. | 1 semana |
+| **Fase 2: Desarrollo de Core (Backend Local)** | Configuración de la base de datos SQLite (Room) y arquitectura MVVM en Kotlin. | Estructura de datos funcional. | 2 semanas |
+| **Fase 3: Desarrollo de Interfaz y Lógica** | Implementación de pantallas: Registro de palabras, Listado, Categorías y Modo Test. | Aplicación funcional (Beta). | 3 semanas |
+| **Fase 4: Testing y Pulido** | Pruebas de usabilidad, corrección de errores (bugs) y optimización de rendimiento. | Aplicación estable (Release Candidate). | 1-2 semanas |
+
+### 7.2. Hitos Clave (Milestones)
+
+* **Hito 1:** Base de datos operativa (El usuario ya puede guardar y borrar palabras).
+* **Hito 2:** Implementación del motor de búsqueda y filtros por categorías.
+* **Hito 3:** Lanzamiento del módulo de repaso/test basado en el éxito de respuestas.
+* **Hito 4:** Generación del archivo APK/AAB listo para instalación en dispositivos Android.
+
+---

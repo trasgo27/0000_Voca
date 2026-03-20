@@ -1,0 +1,35 @@
+---
+
+## 4. Requisitos no funcionales
+
+Basado en el análisis de las especificaciones y el contexto de desarrollo para una aplicación móvil Android enfocada al aprendizaje, se definen los siguientes requisitos que aseguran la calidad y eficiencia del sistema:
+
+### 4.1. Rendimiento y Eficiencia
+
+* 
+**Tiempo de respuesta:** La aplicación debe cargar la base de datos de palabras de forma local en menos de 2 segundos para garantizar una experiencia fluida.
+
+
+* 
+**Consumo de recursos:** Al ser una app orientada a dispositivos móviles, el uso de memoria RAM y batería debe ser mínimo para permitir sesiones de estudio prolongadas sin afectar el rendimiento del teléfono.
+
+
+
+### 4.2. Usabilidad y Accesibilidad
+
+* **Interfaz intuitiva:** El diseño debe permitir que el usuario añada una nueva palabra o inicie un test en no más de tres toques desde la pantalla principal.
+* **Modo offline:** La aplicación debe ser funcional sin conexión a internet, permitiendo la consulta y práctica del vocabulario almacenado localmente.
+
+### 4.3. Seguridad y Privacidad
+
+* **Almacenamiento local:** Al tratarse de un sistema de usuario único, los datos se almacenarán de forma local en el dispositivo, asegurando que la información de aprendizaje pertenezca exclusivamente al usuario.
+* **Integridad de datos:** El sistema debe garantizar que las palabras y clasificaciones no se pierdan o corrompan durante el cierre inesperado de la aplicación.
+
+### 4.4. Compatibilidad
+
+* 
+**Plataforma:** El software debe ser compatible con versiones de Android 8.0 (Oreo) en adelante para cubrir la mayor base de dispositivos actual.
+
+
+
+---

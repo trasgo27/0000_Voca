@@ -1,0 +1,36 @@
+---
+
+## 6. Arquitectura del Sistema
+
+Para garantizar una aplicación Android robusta, escalable y fácil de mantener, la arquitectura se basará en el patrón **MVVM (Model-View-ViewModel)**, que es el estándar recomendado por Google.
+
+### 6.1. Capas del Sistema
+
+* **Capa de Presentación (UI):** * Gestiona la visualización de los datos y la interacción del usuario.
+* Utiliza **Activities** y **Fragments** para las pantallas de "Añadir Palabra", "Lista de Vocabulario" y "Modo Test".
+
+
+* **Capa de Lógica de Negocio (ViewModel):** * Actúa como puente entre la interfaz y los datos.
+* Mantiene el estado de la aplicación (por ejemplo, la palabra actual que se está estudiando) de forma que no se pierda al rotar la pantalla.
+
+
+* **Capa de Datos (Model/Repository):** * Gestiona el acceso a la base de datos local **SQLite** (a través de la librería **Room**).
+* Se encarga de las operaciones CRUD (Crear, Leer, Actualizar y Borrar) de las palabras y categorías.
+
+
+
+### 6.2. Tecnologías de Desarrollo
+
+* **Lenguaje de programación:** **Kotlin** (lenguaje oficial y moderno para Android).
+* **Entorno de desarrollo:** **Android Studio**.
+* **Gestión de base de datos:** **Room Persistence Library**, que facilita el mapeo de objetos de la base de datos a objetos Kotlin.
+* **Componentes de arquitectura:** **LiveData** o **Flow** para que la interfaz se actualice automáticamente cuando cambien los datos en la base de datos.
+
+### 6.3. Flujo de Información
+
+1. El usuario introduce una palabra en la **Vista**.
+2. El **ViewModel** recibe la petición y la valida.
+3. El **Repositorio** guarda la palabra en la base de datos **SQLite**.
+4. La **Vista** se actualiza confirmando que el registro ha sido exitoso mediante una notificación visual (Toast o Snackbar).
+
+---

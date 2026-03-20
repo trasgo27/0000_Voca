@@ -1,0 +1,58 @@
+---
+
+## 5. Diseño de la Base de Datos (Modelo Lógico)
+
+Para este sistema orientado al **aprendizaje de vocabulario** en Android, se propone una estructura de base de datos relacional (SQLite) que permite organizar las palabras, sus categorías y el seguimiento del progreso del usuario:
+
+### 5.1. Entidades Principales
+
+* 
+**Palabra:** Almacena el término en el idioma de origen, su traducción y metadatos asociados. 
+
+
+* 
+**Categoría:** Permite agrupar las palabras por temas o niveles (ej: "Verbos", "Nivel B2", "Viajes"). 
+
+
+* **Progreso:** Registra el nivel de acierto de cada palabra para implementar algoritmos de repaso.
+
+### 5.2. Diccionario de Datos (Atributos Clave)
+
+* **Tabla `Palabras`:**
+* `id_palabra` (Primary Key)
+* `termino_original` (Texto)
+* 
+`traduccion` (Texto) 
+
+
+* 
+`ejemplo_uso` (Texto - Opcional) 
+
+
+* `fecha_creacion` (Timestamp)
+
+
+* **Tabla `Categorias`:**
+* `id_categoria` (Primary Key)
+* 
+`nombre_categoria` (Texto) 
+
+
+* `descripcion` (Texto)
+
+
+* **Tabla `Rel_Palabra_Categoria`:**
+* `id_palabra` (Foreign Key)
+* `id_categoria` (Foreign Key)
+
+
+
+### 5.3. Relaciones del Modelo
+
+* 
+**Relación Muchos a Muchos:** Una palabra puede pertenecer a varias categorías (ej. "Eat" puede estar en "Verbos" y en "Acciones cotidianas"), y una categoría contiene múltiples palabras. 
+
+
+* **Relación Uno a Uno (Progreso):** Cada palabra tiene asociado un registro de estadísticas que determina cuándo debe volver a mostrarse al usuario según su rendimiento en los tests.
+
+---

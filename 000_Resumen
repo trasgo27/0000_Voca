@@ -1,0 +1,119 @@
+A continuación, presento el documento unificado con toda la información técnica y de planificación generada para tu aplicación móvil de clasificación de palabras.
+
+---
+
+# Documentación Técnica: App de Clasificación de Palabras
+
+## 1. Introducción
+
+Este documento detalla las especificaciones, arquitectura y plan de desarrollo para una aplicación móvil orientada al aprendizaje y organización de vocabulario.
+
+## 2. Tipo de software
+
+### 2.1. ¿Qué tipo de software es?
+
+* Aplicación móvil (APP)
+* Disponible para **Android**
+* Sistema simple con **un único tipo de usuario**
+* Aplicación orientada al **clasificación de palabras**
+* Google Cloud Database 
+* API **to process the english words**
+
+
+## 3. Requisitos funcionales
+
+### 3.1. Gestión de Palabras y Clasificación
+
+* **Registro de palabras:** El usuario podrá introducir nuevas palabras, a través de ficheros CSV.
+* **Clasificación por categorías:** El usuario clasifica las palabras con 3 niveles de dificultad.
+* **Clasificación por categorías:** Los 3 niveles de dificultad son: Dificil, Medio y Fácil. Cada nivel de dificultad tiene asignado un icono.
+* **Consulta y búsqueda:** Función para buscar palabras ya introducidas anteriormente en la base de datos personal.
+
+### 3.2. Proceso de Aprendizaje y Práctica
+
+* **Modos de repaso:** El usuario puede acceder a las palabras de la base de dato.
+* **Modos de repaso:** El usuario puede asignar una valoración diferente a la palabra.
+
+### 3.3. Interfaz y Experiencia de Usuario
+
+* **Acceso simplificado:** Entrada directa al ser usuario único.
+* **Visualización de progreso:** Resumen de palabras comprendidas en cada uno de los grupos.
+
+## 4. Requisitos no funcionales
+
+### 4.1. Rendimiento y Eficiencia
+
+* **Tiempo de respuesta:** Carga de base de datos local en menos de 5 segundos.
+* **Consumo de recursos:** Uso mínimo de RAM y batería.
+
+### 4.2. Usabilidad y Accesibilidad
+
+* **Interfaz intuitiva:** Acciones principales en no más de IamNotSure?
+* **Modo offline:** Funcionalidad completa sin necesidad de conexión a internet.
+
+### 4.3. Seguridad y Privacidad
+
+* **Almacenamiento local:** Datos guardados exclusivamente en el dispositivo.
+* **Integridad de datos:** Protección contra pérdida de información en cierres inesperados.
+
+### 4.4. Compatibilidad
+
+* **Plataforma:** Compatible con Android 10 en adelante.
+
+## 5. Diseño de la Base de Datos (Modelo Lógico)
+
+### 5.1. Entidades Principales
+
+* **Palabra:** Término, traducción y metadatos.
+* **Categoría:** Nivel de dificultad asignado a la palabra por el usuario.
+* **Progreso:** Número total de palabras en cada uno de los grupos.
+
+### 5.2. Relaciones del Modelo
+
+* **Muchos a Muchos:** Una palabra solo esta en un nivel de dificultad, cada nivel de dificultad no puede tener la misma palabra repetida.
+IamNotSure? I word can be a verb and a noun at the same time. I can sign. A tuna can
+* **Uno a Uno:** Cada palabra tiene un registro de progreso asociado.
+
+## 6. Arquitectura del Sistema
+
+### 6.1. Patrón MVVM (Model-View-ViewModel)
+
+* **Capa de Presentación (UI):** Activities y Fragments.
+* **Capa de Lógica (ViewModel):** Gestión del estado de la app.
+* **Capa de Datos (Model):** Repositorio y base de datos **Room (SQLite)**.
+
+### 6.2. Tecnologías
+
+* **Lenguaje:** Kotlin.
+* **Herramientas:** Android Studio, LiveData/Flow.
+
+## 7. Cronograma de Desarrollo (6-8 semanas)
+
+1. **Fase 1 (1 sem):** Diseño UI/UX y prototipado.
+2. **Fase 2 (2 sem):** Desarrollo del Core y base de datos Room.
+3. **Fase 3 (3 sem):** Desarrollo de interfaz y lógica de los Tests.
+4. **Fase 4 (1-2 sem):** Testing, QA y generación del APK final.
+
+## 8. Pasos para el Desarrollo (Roadmap)
+
+### 8.1. Fase I: Configuración (Setup)
+
+* Inicialización del proyecto y gestión de dependencias en `build.gradle`.
+
+### 8.2. Fase II: Capa de Datos
+
+* Definición de Entidades, creación de DAOs y Singleton de la base de datos.
+
+### 8.3. Fase III: Interfaz de Usuario
+
+* Diseño de la pantalla principal (`RecyclerView`), formularios y filtros.
+
+### 8.4. Fase IV: Lógica y Navegación
+
+* Implementación de ViewModels, grafos de navegación y algoritmo del Test.
+
+### 8.5. Fase V: Pruebas y Despliegue
+
+* Unit Testing y compilación en modo Release.
+
+---

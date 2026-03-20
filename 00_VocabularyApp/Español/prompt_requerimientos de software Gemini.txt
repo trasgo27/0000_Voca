@@ -1,0 +1,357 @@
+Tu Role: Desarrollador de Software a nivel top
+Contexto: Te proporciono notas para de Requerimientos de Software.
+Necesito: que refines el documento con las especificaciones adicionales.
+
+Entregable: Documento de Software Requierement Specifications.
+Haz esa tarea no realices otra tarea diferente.
+
+A continuación tienes **una versión revisada, estructurada y mejorada** de tu documento de **Requerimientos de Software (SRS)**.
+He corregido ambigüedades, mejorado la arquitectura lógica, separado **requerimientos funcionales / no funcionales**, y aclarado el flujo de uso.
+
+Al final incluyo **preguntas importantes** que necesitamos aclarar antes de desarrollar.
+
+---
+
+# Documento de Requerimientos de Software (SRS)
+
+## 1. Descripción General
+
+### 1.1 Propósito
+
+Este documento describe los requerimientos funcionales y no funcionales de una **aplicación móvil para Android** cuyo objetivo es ayudar al usuario a **aprender vocabulario en inglés mediante listas personalizadas de palabras**.
+
+El sistema permite:
+
+* Importar listas de palabras en inglés mediante archivos CSV.
+* Generar automáticamente información lingüística asociada a cada palabra.
+* Presentar palabras al usuario para su aprendizaje.
+* Clasificarlas por nivel de dificultad mediante una interfaz simple.
+* Consultar palabras filtradas por dificultad.
+
+---
+
+# 2. Alcance del Sistema
+
+La aplicación permitirá a un usuario:
+
+1. Importar listas de palabras en inglés desde un archivo CSV.
+2. Evitar la duplicación de palabras ya existentes.
+3. Generar automáticamente información lingüística para cada palabra.
+4. Clasificar las palabras según dificultad durante su estudio.
+5. Consultar palabras de forma aleatoria o filtradas por dificultad.
+
+---
+
+# 3. Tipos de Usuario
+
+El sistema solo contempla **un único tipo de usuario**:
+
+### Usuario estándar
+
+Puede:
+
+* Importar listas de palabras
+* Consultar palabras
+* Clasificar palabras por dificultad
+* Filtrar palabras por categoría
+
+No existe sistema de roles ni administración.
+
+---
+
+# 4. Formato del Archivo CSV de Entrada
+
+El archivo CSV deberá contener una única columna con palabras en inglés.
+
+Ejemplo:
+
+```
+apple
+house
+knowledge
+freedom
+achievement
+```
+
+Restricciones:
+
+* Cada fila contiene **una única palabra en inglés**
+* Las palabras duplicadas dentro del archivo serán ignoradas
+* Las palabras ya existentes en la base de datos del usuario serán descartadas
+
+---
+
+# 5. Estructura de Datos de Cada Palabra
+
+Cuando el usuario introduce una palabra, el sistema generará automáticamente los siguientes datos:
+
+| Campo                 | Descripción                   |
+| --------------------- | ----------------------------- |
+| Word                  | Palabra en inglés             |
+| SpanishTranslation    | Traducción al español         |
+| FrenchTranslation     | Traducción al francés         |
+| ArabicTranslation     | Traducción al árabe           |
+| ExampleSentence1      | Frase ejemplo en inglés       |
+| ExampleSentence2      | Frase ejemplo en inglés       |
+| ExampleSentence3      | Frase ejemplo en inglés       |
+| PhoneticTranscription | Transcripción fonética        |
+| PronunciationAudio    | Audio con pronunciación       |
+| DifficultyLevel       | Nivel asignado por el usuario |
+
+---
+
+# 6. Proceso de Importación de Palabras
+
+### Paso 1
+
+El usuario selecciona un archivo CSV desde su dispositivo.
+
+### Paso 2
+
+El sistema analiza el archivo y:
+
+* elimina palabras duplicadas dentro del archivo
+* compara con la base de datos existente
+
+### Paso 3
+
+Las palabras ya existentes en la base de datos del usuario **no se vuelven a guardar**.
+
+### Paso 4
+
+Las palabras nuevas se añaden a la base de datos.
+
+### Paso 5
+
+Para cada palabra nueva el sistema genera automáticamente:
+
+* traducciones
+* frases de ejemplo
+* transcripción fonética
+* audio de pronunciación
+
+---
+
+# 7. Primera Presentación de Palabras
+
+Después de importar nuevas palabras, el usuario podrá iniciar el modo:
+
+**"Primera Presentación"**
+
+En este modo:
+
+* las palabras se muestran una por una
+* el usuario decide su nivel de dificultad
+
+---
+
+# 8. Sistema de Clasificación de Dificultad
+
+Para cada palabra presentada, el usuario puede elegir una de **tres categorías** mediante botones con iconos.
+
+### Botones disponibles
+
+| Icono | Significado | Interpretación       |
+| ----- | ----------- | -------------------- |
+| ❌     | Difícil     | No conoce la palabra |
+| ❔     | Intermedia  | Tiene dudas          |
+| ✅     | Fácil       | Conoce la palabra    |
+
+### Funcionamiento
+
+* Cada palabra mostrada debe ser clasificada.
+* Una vez clasificada, el sistema guarda el nivel de dificultad.
+* El sistema muestra automáticamente la siguiente palabra.
+
+---
+
+# 9. Consulta de Palabras
+
+El usuario podrá acceder a un menú para consultar palabras.
+
+### Modos disponibles
+
+#### 1. Consulta Aleatoria
+
+El sistema presenta palabras aleatoriamente.
+
+#### 2. Consulta por Dificultad
+
+El usuario puede seleccionar una categoría:
+
+* ❌ Difícil
+* ❔ Intermedia
+* ✅ Fácil
+
+El sistema mostrará únicamente palabras clasificadas en esa categoría.
+
+---
+
+# 10. Interfaz de Estudio de Palabras
+
+En la pantalla de consulta de palabra se mostrará:
+
+* Palabra en inglés
+* Transcripción fonética
+* Botón para reproducir audio
+* Traducciones
+* Frases de ejemplo
+* Botones de clasificación
+
+---
+
+# 11. Requerimientos Funcionales
+
+### RF1 Importación de palabras
+
+El sistema permitirá importar palabras mediante archivos CSV.
+
+### RF2 Eliminación de duplicados
+
+El sistema no permitirá almacenar palabras repetidas.
+
+### RF3 Generación automática de contenido
+
+El sistema generará automáticamente traducciones, frases, audio y transcripción.
+
+### RF4 Clasificación de dificultad
+
+El usuario podrá clasificar cada palabra en tres niveles.
+
+### RF5 Consulta aleatoria
+
+El usuario podrá consultar palabras de forma aleatoria.
+
+### RF6 Consulta filtrada
+
+El usuario podrá consultar palabras filtradas por dificultad.
+
+---
+
+# 12. Requerimientos No Funcionales
+
+### Plataforma
+
+* Android 10 o superior
+
+### Persistencia de datos
+
+* Base de datos local (SQLite o Room)
+
+### Rendimiento
+
+* El sistema debe soportar al menos **50.000 palabras**
+
+### Interfaz
+
+* Diseño simple
+* Interacción rápida con un solo clic para clasificar
+
+### Offline
+
+* El usuario debe poder estudiar palabras **sin conexión a internet**
+
+---
+
+# 13. Arquitectura Sugerida
+
+Arquitectura recomendada:
+
+**MVVM**
+
+Tecnologías recomendadas:
+
+* Kotlin
+* Jetpack Compose
+* Room Database
+* Coroutines
+* Retrofit (si se usan APIs externas)
+
+---
+
+# 14. Posibles APIs para generación de datos
+
+Para generar traducciones, frases y fonética se podría usar:
+
+* OpenAI
+* DeepL
+* Google Translate API
+* Oxford Dictionary API
+* ElevenLabs / Google TTS para audio
+
+---
+
+# 15. Flujo de Usuario Simplificado
+
+1️⃣ Usuario importa CSV
+2️⃣ Sistema procesa palabras
+3️⃣ Sistema genera datos lingüísticos
+4️⃣ Usuario inicia primera presentación
+5️⃣ Usuario clasifica palabras
+6️⃣ Usuario estudia palabras por categoría
+
+---
+
+# Especificaiones adicionales
+
+A) El CSV solo contiene palabras en inglés.
+
+
+---
+
+### 2️⃣ ¿La generación de datos se hace?
+
+* **online con APIs**
+*  
+
+---
+
+### 3️⃣ ¿El audio se genera con una descarga mp3
+
+
+---
+
+### 4️⃣ ¿Quieres sistema de repetición espaciada (tipo Anki)?
+No incorporar sistemas de repeticion espaciada.
+
+---
+
+### Incorporar estadisticas con:
+
+* palabras aprendidas
+* palabras difíciles
+* progreso
+
+---
+
+
+No hay sincronizacion entre dispositivos.
+
+---
+
+### La palabra SÍ puede cambiar de categoría después
+
+Ejemplo:
+
+❌ → ❔ → ✅
+
+---
+
+Incorporar estas funcionalidades.
+
+2️⃣ **modo test**
+
+4️⃣ **estadísticas de progreso**
+5️⃣ **búsqueda de palabras**
+
+
+
+
+
+Si quieres, en el siguiente paso puedo también:
+
+* diseñarte **la arquitectura completa de la app**
+* hacer **el modelo de base de datos**
+* diseñar **las pantallas UX**
+* escribir **los endpoints si hay backend**
+* o incluso **generar el proyecto Android listo para empezar**.

@@ -1,0 +1,205 @@
+Good question. I’ll approach it like a **software engineering manager designing a production system**, but I’ll start **simple**.
+
+---
+
+# 1️⃣ First: The Big Picture Architecture
+
+A typical mobile app hosted on **Google Cloud** usually has **4 main layers**:
+
+```
+Mobile App
+    ↓
+API / Backend
+    ↓
+Database
+    ↓
+Storage / External Services
+```
+
+It is an Android App on Google Cloud
+        ↓
+API (Cloud Run)
+        ↓
+Database (Cloud SQL )
+        ↓
+Storage (Cloud Storage)
+```
+
+---
+
+# 2️⃣ Recommended Beginner-Friendly Architecture
+
+If you're starting a new mobile app, this stack works very well:
+
+### Mobile App
+
+
+* Android (Kotlin)
+
+
+The app talks to a **REST or GraphQL API**. REST is easier
+
+---
+
+# 3️⃣ Backend (Your API)
+
+Good options in **Google Cloud**:
+
+### Option A — Cloud Run (Recommended)
+
+Use **Cloud Run** if you want flexibility.
+
+
+
+---
+
+### Option B — App Engine
+
+
+---
+
+# 4️⃣ Database Choice
+
+I opt for cloud SQl
+
+### Option 2 — Cloud SQL
+
+Database type:
+Relational (PostgreSQL / MySQL)
+
+Use when:
+
+* strong relational data
+* transactions
+* structured schemas
+
+Example:
+
+```
+Cloud Run API
+      ↓
+Cloud SQL (PostgreSQL)
+```
+
+---
+
+# 5️⃣ For the time being no Authentication. I want a MVP and In the future add some Authentication module
+
+For mobile apps this is **almost always handled by**:
+
+### Firebase Authentication
+
+Supports:
+This remains open the authetication method.
+* Google login
+ 
+* email/password
+* phone login
+
+Architecture:
+
+```
+Mobile App
+     ↓
+Firebase Auth
+     ↓
+Backend API
+```
+
+---
+
+# 6️⃣ File Storage
+
+The user only uploads: csv files
+
+Use:
+
+### Google Cloud Storage
+
+Example:
+
+```
+Mobile App
+   ↓
+API
+   ↓
+Cloud Storage
+```
+
+Used for:
+
+* profile pictures
+* media files
+* documents
+
+---
+
+# 7️⃣ Not need for Push Notifications
+
+For mobile apps you normally use:
+
+### Firebase Cloud Messaging (FCM)
+
+Example uses:
+
+* chat message alerts
+* reminders
+* marketing notifications
+
+---
+
+# 8️⃣ Production Infrastructure Example
+
+A real startup architecture might look like this:
+
+```
+Mobile App
+     ↓
+Firebase Authentication / log in i dont know if it is the same
+     ↓
+Cloud Run (API)
+     ↓
+Cloud SQL (PostgreSQL)
+     ↓
+Cloud Storage
+```
+
+Optional additions: No optinal additions for the time being.
+
+```
+Cloud CDN
+Cloud Load Balancer
+Pub/Sub
+Cloud Tasks
+```
+
+---
+
+# 9️⃣ Monitoring (Very Important) for later.
+
+Use:
+
+* Cloud Logging
+* Cloud Monitoring
+* Error Reporting
+* Trace
+
+This helps you debug issues in production.
+
+---
+
+# 🔟 Cost Control Advice (manager perspective)
+
+Avoid these beginner mistakes:
+
+❌ running large VMs
+❌ overengineering microservices
+❌ ignoring autoscaling
+
+Better approach:
+
+✅ serverless first
+✅ start simple
+✅ scale later
+
+Example:

@@ -1,0 +1,35 @@
+R_DEF: Internal format may change without notice
+local
+color black
+color purple_200
+color purple_500
+color purple_700
+color teal_200
+color teal_700
+color white
+drawable ic_launcher_background
+id action_menuFragment_to_reviewFragment
+id action_menuFragment_to_triageFragment
+id btn1stTime
+id btnDifficult
+id btnInput
+id btnLearning
+id btnLogout
+id btnMastered
+id btnReview
+id btnUnassigned
+id menuFragment
+id nav_graph
+id nav_host_fragment
+id reviewFragment
+id triageFragment
+id tvWord
+layout activity_main
+layout fragment_menu
+layout fragment_review
+layout fragment_triage
+navigation nav_graph
+string app_name
+style Theme.VocaWordClassifier
+xml backup_rules
+xml data_extraction_rules

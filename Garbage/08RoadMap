@@ -1,0 +1,35 @@
+Para completar la estructura técnica de tu proyecto, aquí tienes el desglose detallado de los pasos de desarrollo. He organizado cada fase con sus secciones internas correspondientes para que sirva como hoja de ruta (Roadmap) del programador:
+
+---
+
+## 8. Pasos para el Desarrollo de la App
+
+### 8.1. Fase I: Configuración y Entorno (Setup)
+
+* **Sección 1.1: Inicialización del Proyecto:** Configuración de Android Studio, definición del *Package Name* y elección de la versión mínima de SDK (Android 8.0 Oreo).
+* **Sección 1.2: Gestión de Dependencias:** Configuración del archivo `build.gradle` para incluir librerías de **Room** (Base de Datos), **ViewModel**, **LiveData** y **Navigation Component**.
+
+### 8.2. Fase II: Capa de Datos (Persistence Layer)
+
+* **Sección 2.1: Definición de Entidades:** Creación de las clases Kotlin que representan las tablas `Palabra` y `Categoria`.
+* **Sección 2.2: Creación de DAOs (Data Access Objects):** Escritura de las interfaces que contienen las consultas SQL (Insert, Delete, Select) para interactuar con la base de datos.
+* **Sección 2.3: Singleton de Base de Datos:** Implementación de la instancia única de Room para evitar fugas de memoria.
+
+### 8.3. Fase III: Interfaz de Usuario (UI Design)
+
+* **Sección 3.1: Pantalla Principal (Dashboard):** Diseño del listado general de palabras utilizando un `RecyclerView`.
+* **Sección 3.2: Formulario de Entrada:** Creación del fragmento para introducir el término, la traducción y seleccionar la categoría mediante un desplegable (Spinner).
+* **Sección 3.3: Visualización de Categorías:** Diseño de la vista de filtros para que el usuario segmente su vocabulario.
+
+### 8.4. Fase IV: Lógica de Negocio y Navegación
+
+* **Sección 4.1: Implementación de ViewModels:** Creación de los controladores que gestionan la comunicación entre la UI y el repositorio de datos.
+* **Sección 4.2: Grafo de Navegación:** Configuración del flujo entre pantallas (ej: pasar de la lista de palabras al modo Test).
+* **Sección 4.3: Lógica del Test:** Desarrollo del algoritmo que selecciona palabras aleatorias y verifica si la traducción introducida por el usuario es correcta.
+
+### 8.5. Fase V: Pruebas y Despliegue (QA & Release)
+
+* **Sección 5.1: Unit Testing:** Pruebas de la lógica de la base de datos para asegurar que las palabras se guardan y borran correctamente.
+* **Sección 5.2: Generación del APK/Bundle:** Compilación de la aplicación en modo "Release" para su instalación en dispositivos reales Android.
+
+---

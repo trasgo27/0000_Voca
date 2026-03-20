@@ -1,0 +1,28 @@
+Para cerrar este documento técnico con broche de oro, he redactado una **conclusión final** que resume el valor del proyecto y, adicionalmente, he profundizado en el **diseño de las pantallas**, ya que es el punto donde la funcionalidad se encuentra con el usuario.
+
+---
+
+## 9. Profundización: Diseño de la Interfaz (UI/UX)
+
+Para que la aplicación sea efectiva en el aprendizaje, el diseño debe seguir principios de carga cognitiva mínima. Se definen las siguientes vistas clave:
+
+### 9.1. Pantalla de Inicio (Dashboard)
+
+* **Elemento Central:** Un `RecyclerView` con tarjetas (Cards) que muestran la palabra y su traducción (oculta inicialmente o mediante un "tap").
+* **Acceso Rápido:** Un Botón de Acción Flotante (FAB) en la esquina inferior derecha para añadir palabras al instante.
+* **Filtros:** Una barra superior con *Chips* para filtrar por categorías (ej: "Prioritarias", "Verbos").
+
+### 9.2. Flujo de "Modo Test"
+
+* **Interactividad:** Una tarjeta central con una palabra. El usuario desliza (swipe) a la derecha si la sabe o a la izquierda si necesita repasarla.
+* **Feedback Inmediato:** Uso de colores (Verde/Rojo) para indicar el éxito o error tras la respuesta, reforzando la memoria visual.
+
+---
+
+## 10. Conclusión Final
+
+El desarrollo de esta **App de Clasificación de Palabras** bajo la arquitectura **MVVM** y el lenguaje **Kotlin** garantiza una herramienta no solo funcional, sino eficiente y escalable. Al centrarse en un sistema de **usuario único con almacenamiento local**, se prioriza la privacidad y la velocidad de acceso, eliminando la fricción de registros o dependencia de internet.
+
+La estructura modular propuesta permite que, en fases futuras, la aplicación pueda evolucionar de un simple diccionario personal a un sistema de **repetición espaciada (SRS)** más complejo, manteniendo siempre la simplicidad que requiere un estudiante de idiomas en su día a día. Con este documento, se dispone de la hoja de ruta completa para iniciar la codificación con una base técnica sólida.
+
+---

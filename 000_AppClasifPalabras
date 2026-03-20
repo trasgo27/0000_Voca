@@ -1,0 +1,136 @@
+---
+
+# Documentación Técnica: App de Clasificación de Palabras
+
+## 1. Introducción
+
+Este documento detalla las especificaciones, arquitectura y plan de desarrollo para una aplicación móvil orientada a clasificación de palabras.
+
+## 2. Tipo de software
+
+### 2.1. ¿Qué tipo de software es?
+
+* Aplicación móvil (APP)
+* Disponible solo para **Android**
+* Sistema simple con **un único tipo de usuario**
+* Aplicación orientada a **clasificación de palabras**
+
+## 3. Requisitos funcionales
+
+### 3.1. Resgitro de Usuario.
+El usuario se identifica en la aplicacion.
+No sign up, solo log in. 
+hay una base de datos de usuarios para que  cada usuario acceda a su base de palabras personal.
+
+### 3.1. Gestión de Palabras y Clasificación
+
+* **Registro de palabras:** El usuario podrá introducir nuevas listas de palabras a través de ficheros CSV.
+* **Clasificación por dificultad:** 
+1\. Icono de cruz en rojo ❌   
+2\. Icono de interrogante en amarillo ❔  
+3\. Icono de check verde ✅
+Organización mediante iconos (ej. sun,✅ ).
+* **Consulta y búsqueda:** Función para buscar palabras inglesas EngWords en la base de datos personal de cada usuario <userDB>
+Función para buscar palabras inglesas EngWord pertenecientes a un Nivel de Dificultad, en la base de datos personal.
+(ej. boton ❌, muestra palabras inglesas EngWord pertenecientes a ese grupo ).
+### 3.2. Proceso de Práctica
+
+**Modo de Clasificación Inicial:**
+
+* **Proceso de Clasificación:** Tras la introduccion de un nuevo fichero CSV.
+Se procesan las palabras <EngWords>
+Se muestran las palabras inglesas EngWord dentro de él por primera vez al usuario. By default the first time that <EngWord> appears its difficulty is set to medium.
+El programa muestra una pantalla con la palabra y 3 botones, cada uno con un icono ❌ ❔ ✅. 
+El usuario asigna a dicha palabra una Clasificación por Dificultad presionando un boton y solo un boton.
+El proceso de Clasificacion se realiza durante los repasos.
+
+* **Modo de Repaso:** Hay dos modos de repaso. 
+El software presenta palabras pertenecientes a la Base de Datos del Usurio.
+Modo Repaso 1st time. Se muestran las palabras inglesas EngWord dentro de un fichero CSV que ha sido cargado y aun no repasado nunca. Hay un contador de repasos que esta a 0. Las palabras son presentadas por primera vez al usuario. By default, the first time that <EngWord> appears to the user, the software sets its difficulty level to medium. The user changes it to Easy, Medium or Hard and the counter adds one for that word.
+
+modos de repaso posteriores. Previamente El usuario a selecciona  un modo de dificultad. Modos de Dificultad ❌ ❔ ✅. El software presenta palabras dentro de Nivel de Dificultad en la Base de datos del Usuario.
+
+### 3.3. Interfaz y Experiencia de Usuario
+
+* **Acceso simplificado:** Entrada directa al ser usuario único.
+* **Visualización de progreso:** Numero total de palabras dentro de cada uno de los Niveles de Dificultad.
+
+## 4. Requisitos no funcionales
+
+### 4.1. Rendimiento y Eficiencia
+
+* **Tiempo de respuesta:** Carga de base de datos local en menos de 2 segundos.
+* **Consumo de recursos:** Uso mínimo de RAM y batería.
+initial csv files up to 10,000 words
+
+### 4.2. Usabilidad y Accesibilidad
+
+* **Interfaz intuitiva:** Acciones principales con pocos toques. Pendiente de Especificar.
+* **no Modo offline:** quizas en el futuro. Funcionalidad completa sin necesidad de conexión a internet.
+
+### 4.3. Seguridad y Privacidad
+
+* **Almacenamiento local:** Datos guardados exclusivamente en el dispositivo.
+* **Integridad de datos:** Protección contra pérdida de información en cierres inesperados.
+
+### 4.4. Compatibilidad
+
+* **Plataforma:** Compatible con Android 10 en adelante.
+
+## 5. Diseño de la Base de Datos (Modelo Lógico)
+
+### 5.1. Entidades Principales
+usuario el usuario que se conecta al software desde su dispositivo movil
+* **Palabra:** Término, traducción y metadatos.
+* **Nivel de dificultad** Grupos temáticos.
+counter of words: a counter starting at zero that tells us the number of time that particular word has been re-viewed by its user.
+* **Progreso:** Numero de palabras por nivel dificultad. numero de palabras que no han sido repasadas nunca.
+
+### 5.2. Relaciones del Modelo
+
+* **Muchos a Muchos:** IamNotSure?
+* **Uno a Uno:** Cada palabra tiene un registro de progreso asociado.
+
+## 6. Arquitectura del Sistema 
+
+### 6.1. Patrón MVVM (Model-View-ViewModel)
+
+* **Capa de Presentación (UI):** Activities y Fragments.
+* **Capa de Lógica (ViewModel):** Gestión del estado de la app.
+* **Capa de Datos (Model):** Repositorio y base de datos **Room (SQLite)**.
+
+### 6.2. Tecnologías
+
+* **Lenguaje:** Kotlin.
+* **Herramientas:** Android Studio, LiveData/Flow.
+
+## 7. Cronograma de Desarrollo (6-8 semanas)
+
+1. **Fase 1 (1 sem):** Diseño UI/UX y prototipado.
+2. **Fase 2 (2 sem):** Desarrollo del Core y base de datos Room.
+3. **Fase 3 (3 sem):** Desarrollo de interfaz y lógica de los Tests.
+4. **Fase 4 (1-2 sem):** Testing, QA y generación del APK final.
+
+## 8. Pasos para el Desarrollo (Roadmap)
+
+### 8.1. Fase I: Configuración (Setup)
+
+* Inicialización del proyecto y gestión de dependencias en `build.gradle`.
+
+### 8.2. Fase II: Capa de Datos
+
+* Definición de Entidades, creación de DAOs y Singleton de la base de datos.
+
+### 8.3. Fase III: Interfaz de Usuario
+
+* Diseño de la pantalla principal (`RecyclerView`), formularios y filtros.
+
+### 8.4. Fase IV: Lógica y Navegación
+
+* Implementación de ViewModels, grafos de navegación y algoritmo del Test.
+
+### 8.5. Fase V: Pruebas y Despliegue
+
+* Unit Testing y compilación en modo Release.
+
+---
